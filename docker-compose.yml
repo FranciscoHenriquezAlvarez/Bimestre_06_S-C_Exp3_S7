@@ -1,0 +1,17 @@
+services:
+  mysql-db:
+    build:
+      context: ./mysql
+      dockerfile: Dockerfile
+    container_name: veterinaria-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: mydatabase
+      MYSQL_ROOT_PASSWORD: Ceci16112010-2023
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
